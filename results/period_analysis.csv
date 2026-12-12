@@ -1,0 +1,7 @@
+geography,period,avg_wage_growth,avg_inflation,avg_real_growth
+Alberta,Pre-pandemic,1.7,1.71,-0.01
+Alberta,Pandemic,1.91,2.15,-0.19
+Alberta,Post-pandemic,2.99,3.65,-0.6
+Canada,Pre-pandemic,2.29,1.81,0.47
+Canada,Pandemic,4.12,2.05,2.07
+Canada,Post-pandemic,4.36,3.79,0.58
