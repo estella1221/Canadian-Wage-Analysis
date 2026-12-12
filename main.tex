@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\renewcommand{\contentsname}{Table of Contents}
+\raggedbottom
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\LARGE\bfseries Real Wage Growth and Regional Disparities in Canada, 2015--2025\par}
+\vspace{1.5cm}
+{\large Estella Li\par}
+\vspace{0.4cm}
+{\large University of Alberta\par}
+\vspace{0.4cm}
+{\large December 2026\par}
+\vfill
+{\Large Independent Economic Research Project\par}
+\vspace{1.5cm}
+\end{titlepage}
+\setcounter{page}{2}
+\pagestyle{plain}
+
+\begin{center}
+{\Large\bfseries Abstract}
+\end{center}
+\noindent
+This paper examines changes in average hourly wages and purchasing power in Canada between 2015 and 2025, with particular attention to Alberta and differences across industries. Annual wage estimates from the Labour Force Survey are combined with the Consumer Price Index to calculate real wages in 2015 dollars. National average hourly wages increased by 40.70\%, compared with a 29.70\% increase in consumer prices, yielding real wage growth of 8.48\%. In Alberta, real wages declined by 3.04\%, producing an 11.52 percentage point gap in cumulative growth relative to Canada. Real wages fell in both regions during 2021 and 2022, while industry-level growth over the full period ranged from $-0.69\%$ in educational services to 17.56\% in business, building and other support services. These results illustrate the distinction between nominal earnings and purchasing power and the limitations of national averages as indicators of regional labour market outcomes.
+\par\medskip
+\noindent\textbf{Keywords:} real wages, inflation, purchasing power, labour markets, Alberta
+
+\clearpage
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\section{Introduction}
+An increase in hourly earnings does not necessarily imply an improvement in workers' purchasing power. When consumer prices rise faster than wages, employees can purchase fewer goods and services with an hour of work despite receiving higher nominal pay. The distinction became especially relevant during the inflationary period following the onset of the COVID-19 pandemic.
+
+National wage statistics provide a useful overview of labour market conditions but may obscure differences across provinces and industries. Alberta is a particularly useful comparison because its labour market may respond differently to economic conditions than the national labour market. This study asks whether average hourly wages kept pace with inflation between 2015 and 2025, how Alberta's experience differed from the national trend, and how real wage growth varied across major Canadian industries.
+
+The analysis is descriptive rather than causal. Its contribution is to quantify changes in purchasing power using a consistent methodology and to distinguish the role of wage growth from that of consumer price changes.
+
+\section{Data}
+The analysis combines two annual datasets published by Statistics Canada: employee wages by industry from the Labour Force Survey (Table 14-10-0064-01) and the annual average Consumer Price Index (Table 18-10-0005-01) \citep{statcanwages,statcancpi}. Wage observations refer to average hourly wage rates for employees aged 15 years and over, with genders and full-time and part-time employment combined. The study uses the all-items CPI for Canada and Alberta, respectively.
+
+The datasets are merged by year and geography. The study period contains eleven annual observations for each aggregate geographical series. The national industry comparison covers sixteen major industry groups. The published all-industry wage estimate is used for aggregate comparisons rather than an unweighted average of industry wages. All calculations and figures are produced in R.
+
+\clearpage
+\section{Methodology}
+Let $W_{g,i,t}$ denote the nominal average hourly wage for geography $g$, industry $i$, and year $t$. Let $P_{g,t}$ denote the corresponding annual all-items CPI. Real hourly wages, expressed in 2015 dollars, are calculated as
+\begin{equation}
+ R_{g,i,t}=W_{g,i,t}\frac{P_{g,2015}}{P_{g,t}}.
+ \label{eq:real}
+\end{equation}
+Annual nominal wage growth and inflation, expressed as proportions, are defined by
+\begin{equation}
+ n_{g,i,t}=\frac{W_{g,i,t}}{W_{g,i,t-1}}-1,
+ \qquad \pi_{g,t}=\frac{P_{g,t}}{P_{g,t-1}}-1.
+\end{equation}
+The exact annual real wage growth rate is therefore
+\begin{equation}
+ r_{g,i,t}=\frac{1+n_{g,i,t}}{1+\pi_{g,t}}-1.
+ \label{eq:growth}
+\end{equation}
+Rates are multiplied by 100 when reported as percentages. Subtracting inflation from nominal wage growth gives an approximation, but Equation~\ref{eq:growth} is used for the reported estimates.
+
+To compare changes across regions with different initial wage levels, a purchasing power index is constructed:
+\begin{equation}
+ I_{g,i,t}=100\frac{R_{g,i,t}}{R_{g,i,2015}}.
+\end{equation}
+An index of 108, for example, indicates an 8\% increase in real hourly earnings relative to 2015. Cumulative growth is calculated from the ratio of the 2025 and 2015 values; annualized growth is obtained by raising this ratio to the power $1/10$ and subtracting one.
+
+\clearpage
+\section{Empirical results}
+\subsection{National wage growth and inflation}
+Canadian average hourly wages rose from \$25.87 in 2015 to \$36.40 in 2025. After adjusting for consumer prices, the latter figure corresponds to \$28.06 in 2015 dollars. Thus, although nominal wages increased by 40.70\%, the improvement in purchasing power was considerably smaller, at 8.48\% (Table~\ref{tab:regions}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{01_nominal_vs_real_wages.png}
+\caption{Nominal and real average hourly wages in Canada.}
+\label{fig:nominal}
+\end{figure}
+
+The decade-wide gain was not continuous. In 2021 and 2022, consumer prices increased faster than wages. In 2022, nominal wage growth of 4.17\% was insufficient to offset inflation of 6.78\%, resulting in a 2.44\% real wage decline. Figures~\ref{fig:inflation} and \ref{fig:annual} show the annual pattern. The very small negative change in 2017 (approximately $-0.005\%$) rounds to zero at one decimal place.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{02_wage_growth_vs_inflation.png}
+\caption{Annual nominal wage growth and inflation in Canada.}
+\label{fig:inflation}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{05_annual_real_wage_growth.png}
+\caption{Annual real hourly wage growth in Canada.}
+\label{fig:annual}
+\end{figure}
+\FloatBarrier
+
+\clearpage
+\subsection{Regional comparison: Canada and Alberta}
+Alberta began the period with a higher average hourly wage than Canada as a whole. However, nominal wages in Alberta increased by only 24.87\%, compared with 40.70\% nationally. Cumulative inflation was slightly lower in Alberta, at 28.80\%, but this difference was insufficient to compensate for weaker wage growth.
+
+\begin{table}[htbp]
+\centering
+\caption{Wage and price changes, 2015--2025}
+\label{tab:regions}
+\begin{tabular}{lrr}
+\toprule
+Indicator & Canada & Alberta \\
+\midrule
+Nominal hourly wage, 2015 (\$) & 25.87 & 29.91 \\
+Nominal hourly wage, 2025 (\$) & 36.40 & 37.35 \\
+Real hourly wage, 2025 (2015 \$) & 28.06 & 29.00 \\
+Cumulative nominal growth (\%) & 40.70 & 24.87 \\
+Cumulative inflation (\%) & 29.70 & 28.80 \\
+Cumulative real growth (\%) & 8.48 & $-3.04$ \\
+Annualized real growth (\%) & 0.82 & $-0.31$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: Statistics Canada; author's calculations.
+\end{table}
+
+The resulting 11.52 percentage point gap in real wage growth indicates that Alberta's average hourly wage lost purchasing power relative to its own 2015 baseline while the national average gained purchasing power. This does not establish that Alberta had a lower standard of living in 2025: its nominal hourly wage remained higher, and regional CPI indices measure price changes rather than comparable price levels.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{03_canada_vs_alberta.png}
+\caption{Real hourly wage indices for Canada and Alberta (2015 = 100).}
+\label{fig:regional}
+\end{figure}
+
+The divergence was particularly visible in 2021 and 2022. Alberta's real hourly wage fell by 4.03\% and 4.82\%, respectively, compared with national declines of 1.16\% and 2.44\%. The results suggest that the regional gap reflects differences in nominal wage adjustment more than differences in cumulative inflation.
+\FloatBarrier
+
+\clearpage
+\subsection{Industry-level differences}
+National real wage growth also varied considerably across industries. Business, building and other support services recorded the largest increase (17.56\%), followed by agriculture (16.56\%) and professional, scientific and technical services (13.76\%). Educational services recorded a slight decline of 0.69\%, while forestry, fishing, mining, quarrying, oil and gas experienced almost no real growth (0.14\%).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{04_industry_real_wage_growth.png}
+\caption{Cumulative real hourly wage growth across sixteen major Canadian industry groups.}
+\label{fig:industries}
+\end{figure}
+
+Percentage growth should not be confused with wage levels. For instance, accommodation and food services experienced real growth of 13.59\%, but its 2025 nominal hourly wage of \$20.98 remained below the \$51.34 reported for forestry, fishing, mining, quarrying, oil and gas. Faster growth in a lower-wage industry is not by itself evidence that wage inequality has declined across individual workers.
+\FloatBarrier
+
+\clearpage
+\section{Discussion}
+The regional comparison indicates that inflation alone cannot explain differences in purchasing power. Alberta experienced slightly less cumulative inflation than Canada but substantially weaker wage growth. Differences in labour demand, industrial composition, commodity cycles and wage-setting arrangements are plausible avenues for further research. However, the present analysis does not identify their individual contributions.
+
+The pandemic period also requires careful interpretation. Changes in average hourly wages can reflect changes in the composition of employment, not merely raises received by continuing employees. If lower-wage employees disproportionately leave employment, the average wage can rise even without an increase in individual wage rates. A decomposition using industry employment shares or worker-level data would help distinguish compositional changes from wage growth within comparable groups.
+
+For employers, the findings illustrate why nominal pay adjustments should be considered alongside consumer price changes when evaluating compensation trends. For policymakers, the regional and industry differences suggest that aggregate indicators may not fully describe the distribution of economic gains. Neither implication should be interpreted as a direct estimate of the effect of a particular wage policy.
+
+\section{Limitations}
+First, the all-items CPI describes changes in the price of a representative consumer basket; individual households may experience different inflation depending on their expenditure patterns. Regional CPI series cannot establish differences in absolute costs of living across provinces. Second, average hourly wages are not median wages or measures of household disposable income, and exclude changes in hours worked, taxes and transfers. Third, repeated annual estimates do not track the same employees over time. Fourth, sampling uncertainty is not incorporated, so the reported differences are descriptive point estimates rather than tests of statistical significance. Finally, Canada includes Alberta, meaning the two geographical series are not independent comparison groups.
+
+\section{Conclusion}
+Between 2015 and 2025, Canadian average hourly wages increased faster than consumer prices, resulting in an 8.48\% improvement in real wages. Alberta experienced a 3.04\% decline despite positive nominal wage growth, and national industry outcomes ranged from modest losses to substantial gains. The results demonstrate why nominal wages alone are insufficient for evaluating purchasing power. Further research could examine employment composition and sector-specific labour market conditions to better understand the sources of regional divergence.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem[Statistics Canada(2026a)]{statcanwages} Statistics Canada (2026a). Employee wages by industry, annual. Table 14-10-0064-01. \url{https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006401}.
+\bibitem[Statistics Canada(2026b)]{statcancpi} Statistics Canada (2026b). Consumer Price Index, annual average, not seasonally adjusted. Table 18-10-0005-01. \url{https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501}.
+\end{thebibliography}
+\end{document}
