@@ -1,15 +1,10 @@
-# Beyond Nominal Wages
-### Purchasing Power and Regional Wage Disparities in Canada (2015–2025)
+# Real Wage Growth and Regional Disparities in Canada, 2015–2025
 
-**Author:** Estella Li  
-**Tools:** R, tidyverse, ggplot2, janitor  
-**Areas:** Applied economics, labour economics, statistical analysis
+**Estella Li | Independent economic research project**
 
-## Overview
+This study examines whether average hourly wages kept pace with inflation in Canada and Alberta, and how real wage growth varied across 16 major Canadian industries. The analysis combines annual Labour Force Survey wage estimates and Consumer Price Index data published by Statistics Canada.
 
-This project investigates whether nominal hourly wage growth has kept pace with consumer price inflation in Canada, with particular attention to Alberta and differences across 16 major industry groups. It uses 418 merged annual wage and price observations, including industry aggregates.
-
-[Read the revised LaTeX manuscript](main.tex). The compiled paper, original figures and R script have not yet been uploaded.
+[Read the research paper (PDF)](Research_Paper.pdf) · [R analysis](analysis.R) · [LaTeX source](main.tex)
 
 ## Key findings
 
@@ -18,53 +13,51 @@ This project investigates whether nominal hourly wage growth has kept pace with 
 | Nominal hourly wage growth | 40.70% | 24.87% |
 | Cumulative inflation | 29.70% | 28.80% |
 | Real hourly wage growth | 8.48% | -3.04% |
-| Annualized real wage growth | 0.82% | -0.31% |
 
-- Alberta lagged Canada's real wage growth by **11.52 percentage points**, despite slightly lower cumulative inflation.
-- In 2022, real hourly wages fell 2.44% nationally and 4.82% in Alberta.
-- Business, building and other support services led national industry real wage growth (+17.56%), while educational services declined slightly (-0.69%).
+- Canada's cumulative real wage growth exceeded Alberta's by 11.52 percentage points.
+- Real wages declined in both regions in 2021 and 2022.
+- Business, building and other support services experienced the highest real wage growth among the 16 national industry groups examined; educational services experienced a small decline.
 
 ## Regional purchasing power
 
-*Figure: Canada and Alberta real wage indices (pending upload).*
+![Real hourly wage indices for Canada and Alberta](figures/03_canada_vs_alberta.png)
 
 ## National wage trends
 
-*Figure: Nominal and real wages (pending upload).*
+![Nominal and real hourly wages](figures/01_nominal_vs_real_wages.png)
 
 ## Industry comparisons
 
-*Figure: Industry real wage growth (pending upload).*
+![Cumulative real wage growth by industry](figures/04_industry_real_wage_growth.png)
 
+Additional figures: [annual wage growth and inflation](figures/02_wage_growth_vs_inflation.png) and [annual real wage growth](figures/05_annual_real_wage_growth.png).
 
-
-## Data and methodology
+## Data and methods
 
 - [Statistics Canada: Employee wages by industry, annual (14-10-0064-01)](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006401)
-- [Statistics Canada: Consumer Price Index, annual average, not seasonally adjusted (18-10-0005-01)](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501)
+- [Statistics Canada: Consumer Price Index, annual average (18-10-0005-01)](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501)
 
-Annual average hourly wages for employees aged 15 and over are matched to each geography's all-items CPI. Real wages are calculated as `nominal wage * CPI_2015 / CPI_current`. The purchasing power index sets each series' 2015 real wage to 100. Annual and cumulative growth rates are calculated as percentage changes, and the national aggregate is taken directly from Statistics Canada rather than averaging industry means.
+The merged dataset contains 418 annual wage and price observations. Real hourly wages are expressed in 2015 dollars using the ratio of base-year CPI to current CPI. The purchasing power index sets each series' 2015 real wage to 100. Aggregate wage estimates come directly from Statistics Canada rather than an unweighted average of industries.
 
-## Reproduce the analysis (once the R script is uploaded)
+## Reproduce the analysis
 
-1. Install R and RStudio.
-2. Download or clone this repository and open `analysis.R` with the working directory set to the repository root.
-3. Run `source("analysis.R")` in the R console. The script installs missing packages, downloads and extracts the two raw datasets, and generates the tables and charts.
-4. Review the `results/` and `figures/` directories.
+1. Clone or download this repository and open it in RStudio.
+2. Set the working directory to the repository root.
+3. Run `source("analysis.R")`. The script installs missing packages, downloads the original datasets, and generates figures and result tables.
+4. To compile the paper, run pdfLaTeX on `main.tex` twice from the repository root, or upload `main.tex` and the `figures/` folder to Overleaf.
 
-The supplied outputs were generated with R 4.5.2. Future Statistics Canada revisions or category changes may affect exact replication. Raw data are not bundled; internet access is needed to download them.
+The original analysis was run using R 4.5.2. Internet access is required to download the raw data; subsequent Statistics Canada revisions may affect exact replication.
 
-## Intended repository structure
+## Repository structure
 
 ```text
-analysis.R                     Reproducible R analysis
-Research_Paper.pdf             Revised academic research paper
-main.tex                       LaTeX source
-figures/                       Five original visualizations
-results/                       Cleaned data and summary tables
-README.md                      Project documentation
+analysis.R          R analysis
+main.tex            LaTeX manuscript
+Research_Paper.pdf  Compiled research paper
+figures/            Five visualizations
+results/            Cleaned dataset and summary tables
 ```
 
 ## Limitations
 
-This is a descriptive analysis of average employee hourly wages, not individual wage trajectories or causal effects. Workforce composition can change over time; CPI does not capture each household's specific cost increases or relative price levels between provinces. Hourly wages also exclude hours worked, taxes and other income. Canada includes Alberta. Survey uncertainty is not modeled.
+The analysis is descriptive and does not establish causality or statistical significance. Average hourly wages may change with employment composition. CPI measures price changes rather than absolute differences in regional living costs; it does not represent every household's spending patterns. Canada includes Alberta, so the geographical comparisons are not independent.
